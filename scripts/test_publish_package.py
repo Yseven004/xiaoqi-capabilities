@@ -88,6 +88,19 @@ class PublishPackageTests(unittest.TestCase):
         with ZipFile(first) as archive:
             self.assertIn("sample-capability/SKILL.md", archive.namelist())
 
+    def test_current_catalog_blocks_republishing_retired_source(self):
+        current = self.root / "current-catalog.json"
+        catalog = json.loads(self.catalog.read_text(encoding="utf-8"))
+        catalog["retired_package_ids"] = ["sample-capability"]
+        current.write_text(json.dumps(catalog), encoding="utf-8")
+        self.catalog = current
+        output = self.root / "sample-capability.zip"
+        result = self.publish(output)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("package is retired: sample-capability", result.stderr)
+        self.assertFalse(output.exists())
+        self.assertEqual(json.loads(current.read_text(encoding="utf-8")), catalog)
+
     def test_existing_package_version_cannot_be_replaced(self):
         output = self.root / "sample-capability.zip"
         self.assertEqual(self.publish(output).returncode, 0)

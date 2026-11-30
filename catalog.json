@@ -1,104 +1,11 @@
 {
   "schema_version": 1,
   "repository": "Yseven004/xiaoqi-capabilities",
-  "packages": [
-    {
-      "id": "book-to-skill",
-      "version": "1.0.0",
-      "type": "skill",
-      "display_name": "Book to Skill · 书籍转技能",
-      "description": "将书籍与长文档整理成可复用的结构化技能。",
-      "host_api": 1,
-      "source_commit": "ad80ba95f82006e36ec394f2bcfbcb4c1c062f00",
-      "asset_url": "https://github.com/Yseven004/xiaoqi-capabilities/releases/download/book-to-skill-v1.0.0/book-to-skill.zip",
-      "asset_sha256": "6f6932aec969b693e19cc3696a24bc25ae90e8e45e713d4667d1bd5476f7600a",
-      "required_tools": [
-        "read_skill_resource",
-        "execute_skill_script",
-        "set_task_deliverables"
-      ],
-      "runtime": {
-        "commands": [
-          "pdftotext",
-          "ebook-convert"
-        ],
-        "python_modules": [
-          "pypdf",
-          "pdfminer",
-          "ebooklib",
-          "bs4",
-          "docx",
-          "trafilatura",
-          "striprtf"
-        ]
-      },
-      "capabilities": [],
-      "mcp": null
-    },
-    {
-      "id": "learning-notes-manager",
-      "version": "1.0.0",
-      "type": "plugin",
-      "display_name": "学习笔记管家",
-      "description": "将学习任务中的知识点追加到原生笔记并保留来源。",
-      "host_api": 1,
-      "source_commit": "ad80ba95f82006e36ec394f2bcfbcb4c1c062f00",
-      "asset_url": "https://github.com/Yseven004/xiaoqi-capabilities/releases/download/learning-notes-manager-v1.0.0/learning-notes-manager.zip",
-      "asset_sha256": "9a97322fec1596045949673569b234c2196314c67011727282c72068555cceaa",
-      "required_tools": [
-        "append_learning_notes"
-      ],
-      "runtime": {},
-      "capabilities": [
-        "learning_notes.append"
-      ],
-      "mcp": null
-    },
-    {
-      "id": "original-reading-annotations",
-      "version": "1.0.0",
-      "type": "plugin",
-      "display_name": "原文批注",
-      "description": "保留原图，并依据 OCR 位置添加清晰的阅读批注。",
-      "host_api": 1,
-      "source_commit": "ad80ba95f82006e36ec394f2bcfbcb4c1c062f00",
-      "asset_url": "https://github.com/Yseven004/xiaoqi-capabilities/releases/download/original-reading-annotations-v1.0.0/original-reading-annotations.zip",
-      "asset_sha256": "abd75804be625d1b8ebfa9558951c50bae816369e70e6dffaaff8ba2fb7a85f4",
-      "required_tools": [
-        "read_skill_resource",
-        "execute_skill_script",
-        "set_task_deliverables"
-      ],
-      "runtime": {
-        "commands": [
-          "tesseract"
-        ],
-        "python_modules": [
-          "Pillow"
-        ]
-      },
-      "capabilities": [
-        "image.annotate_original"
-      ],
-      "mcp": null
-    },
-    {
-      "id": "study-notes-studio",
-      "version": "1.0.0",
-      "type": "skill",
-      "display_name": "学霸笔记图",
-      "description": "把学习材料整理成清晰、可复习的笔记图。",
-      "host_api": 1,
-      "source_commit": "ad80ba95f82006e36ec394f2bcfbcb4c1c062f00",
-      "asset_url": "https://github.com/Yseven004/xiaoqi-capabilities/releases/download/study-notes-studio-v1.0.0/study-notes-studio.zip",
-      "asset_sha256": "66dab79ff7dd2de84355ffa41acfa683a77cb69461475d228f6833c247c73322",
-      "required_tools": [
-        "read_skill_resource",
-        "generate_image"
-      ],
-      "runtime": {},
-      "capabilities": [],
-      "mcp": null
-    }
+  "packages": [],
+  "retired_package_ids": [
+    "book-to-skill",
+    "learning-notes-manager",
+    "original-reading-annotations",
+    "study-notes-studio"
   ]
 }

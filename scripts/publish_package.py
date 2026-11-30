@@ -25,6 +25,11 @@ def main() -> None:
     if len(args.source_commit) != 40 or any(c not in "0123456789abcdef" for c in args.source_commit):
         raise SystemExit("source commit must be a full lowercase Git SHA")
     catalog_path = args.catalog_path or args.root / "catalog.json"
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    if catalog.get("schema_version") != 1 or catalog.get("repository") != "Yseven004/xiaoqi-capabilities":
+        raise SystemExit("catalog identity is invalid")
+    if args.package in catalog.get("retired_package_ids", []):
+        raise SystemExit(f"package is retired: {args.package}")
     package_dir = args.root / args.package
     manifest_path = package_dir / "xiaoqi-capability.json"
     if package_dir.is_symlink() or not package_dir.is_dir() or not manifest_path.is_file():
@@ -59,9 +64,6 @@ def main() -> None:
             info.external_attr = 0o100644 << 16
             bundle.writestr(info, source.read_bytes())
     sha = digest(args.output)
-    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
-    if catalog.get("schema_version") != 1 or catalog.get("repository") != "Yseven004/xiaoqi-capabilities":
-        raise SystemExit("catalog identity is invalid")
     entry = {
         "id": args.package,
         "version": capability["version"],

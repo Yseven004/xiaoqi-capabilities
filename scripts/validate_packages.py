@@ -32,9 +32,14 @@ def main() -> None:
     )
     packages = {path.name: path for path in package_dirs}
     assert INITIAL_PACKAGES <= packages.keys()
-    rows = catalog.get("packages", [])
+    rows = catalog["packages"]
     assert isinstance(rows, list) and len(rows) <= 100
-    assert len({row.get("id") for row in rows}) == len(rows)
+    active_ids = {row.get("id") for row in rows}
+    assert len(active_ids) == len(rows)
+    retired_ids = catalog["retired_package_ids"]
+    assert isinstance(retired_ids, list) and len(retired_ids) == len(set(retired_ids))
+    assert all(PACKAGE_ID.fullmatch(package) for package in retired_ids)
+    assert active_ids.isdisjoint(retired_ids), "retired packages cannot be listed for install"
     for row in rows:
         assert row["id"] in packages and PACKAGE_ID.fullmatch(row["id"])
         assert re.fullmatch(r"[0-9a-f]{40}", row["source_commit"])
