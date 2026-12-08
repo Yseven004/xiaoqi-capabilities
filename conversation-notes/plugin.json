@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "conversation-notes",
+  "version": "1.0.0",
+  "description": "在 π 中把聊天整理成笔记，查找、续写和合并已有内容，并创建图解。",
+  "author": {"name": "第七世界"},
+  "license": "MIT"
+}

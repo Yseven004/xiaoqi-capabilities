@@ -1,0 +1,12 @@
+{
+  "id": "conversation-notes",
+  "version": "1.0.0",
+  "type": "plugin",
+  "display_name": "笔记插件",
+  "description": "边聊边记，在学习空间续写、查找和整理笔记，也能把复杂内容做成图解。",
+  "host_api": 1,
+  "required_tools": ["manage_notes", "write_task_text_file"],
+  "runtime": {},
+  "capabilities": ["notes.manage"],
+  "mcp": null
+}

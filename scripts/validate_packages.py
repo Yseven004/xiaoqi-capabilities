@@ -19,8 +19,10 @@ HOST_TOOLS = {
     "set_task_deliverables",
     "generate_image",
     "append_learning_notes",
+    "manage_notes",
+    "write_task_text_file",
 }
-CAPABILITIES = {"image.annotate_original", "learning_notes.append"}
+CAPABILITIES = {"image.annotate_original", "learning_notes.append", "notes.manage"}
 
 
 def main() -> None:

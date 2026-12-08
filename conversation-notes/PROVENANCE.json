@@ -1,0 +1,27 @@
+{
+  "author": "第七世界",
+  "copyright": "2026 第七世界",
+  "license": "MIT",
+  "version": "1.0.0",
+  "adaptation_version": 1,
+  "original": true,
+  "repository": "https://github.com/Yseven004/xiaoqi-capabilities",
+  "adaptation": "对话笔记按 π 的笔记归属、确认和续写规则编写。创建可视化沿用 π 的交互图与静态预览格式。",
+  "limitations": "需要支持 π 接口契约 54 的客户端和服务端。笔记由 π 的宿主工具读写，生成成品和跨聊天续写由用户确认。支持整理已有视频。",
+  "references": [
+    {
+      "author": "Notion",
+      "license": "MIT",
+      "commit": "5d8fd98868f5f51ba534463ef7bc3178e62fe8aa",
+      "source": "https://github.com/makenotion/notion-cookbook/blob/5d8fd98868f5f51ba534463ef7bc3178e62fe8aa/plugins/antigravity/skills/notion-knowledge-capture/SKILL.md",
+      "use": "设计参考。根据内容用途选择笔记结构，优先查找能承接当前主题的已有笔记。"
+    },
+    {
+      "author": "Eugeniu Ghelbur",
+      "license": "MIT",
+      "commit": "5df352de49544e38ab10c27d462ff7a7b1872c7a",
+      "source": "https://github.com/eugeniughelbur/obsidian-second-brain/blob/5df352de49544e38ab10c27d462ff7a7b1872c7a/SKILL.md",
+      "use": "设计参考。将聊天中的新见解补充进相关笔记。"
+    }
+  ]
+}
