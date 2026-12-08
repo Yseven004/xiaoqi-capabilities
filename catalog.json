@@ -1,7 +1,28 @@
 {
   "schema_version": 1,
   "repository": "Yseven004/xiaoqi-capabilities",
-  "packages": [],
+  "packages": [
+    {
+      "id": "conversation-notes",
+      "version": "1.0.0",
+      "type": "plugin",
+      "display_name": "笔记插件",
+      "description": "边聊边记，在学习空间续写、查找和整理笔记，也能把复杂内容做成图解。",
+      "host_api": 1,
+      "source_commit": "68aa952a4e1f08a1cc844eb96121c5ff83134db9",
+      "asset_url": "https://github.com/Yseven004/xiaoqi-capabilities/releases/download/conversation-notes-v1.0.0/conversation-notes.zip",
+      "asset_sha256": "803e68e5fa1d985eeca859204705f7e47a01a0c2965b40cc19b1d4cdae83093f",
+      "required_tools": [
+        "manage_notes",
+        "write_task_text_file"
+      ],
+      "runtime": {},
+      "capabilities": [
+        "notes.manage"
+      ],
+      "mcp": null
+    }
+  ],
   "retired_package_ids": [
     "book-to-skill",
     "learning-notes-manager",
